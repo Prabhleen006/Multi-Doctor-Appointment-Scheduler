@@ -1,0 +1,295 @@
+/* ==========================================================================
+   MediScheduler Animation & Motion System (Lavender + Rose Quartz)
+   ========================================================================== */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Slow, dreamy pastel orb floating keyframes */
+@keyframes orbFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(26px, -22px, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+@keyframes orbFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(-28px, 24px, 0) scale(0.95);
+    opacity: 0.68;
+  }
+}
+
+@keyframes orbFloatC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(18px, 18px, 0) scale(1.04);
+    opacity: 0.6;
+  }
+}
+
+@keyframes orbRingDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-14px, -16px, 0) rotate(12deg);
+    opacity: 0.55;
+  }
+}
+
+/* Route & Component Entrances */
+.page-transition {
+  animation: pageEnter 300ms var(--ease-standard) both;
+}
+
+.fade-in {
+  animation: fadeSlideUp 300ms var(--ease-standard) both;
+}
+
+.modal-fade {
+  animation: fadeInOnly 200ms var(--ease-standard) both;
+}
+
+.calendar-week-fade {
+  animation: fadeInOnly 240ms var(--ease-standard) both;
+}
+
+.toast-animate {
+  animation: toastIn 240ms var(--ease-standard) both;
+}
+
+.toast-exiting {
+  animation: toastOut 220ms var(--ease-standard) forwards;
+}
+
+.btn-spinner {
+  animation: spin 850ms linear infinite;
+}
+
+/* Staggered grid entry */
+.stagger-grid > * {
+  animation: fadeSlideUp 340ms var(--ease-standard) both;
+}
+
+.stagger-grid > *:nth-child(1) { animation-delay: 25ms; }
+.stagger-grid > *:nth-child(2) { animation-delay: 75ms; }
+.stagger-grid > *:nth-child(3) { animation-delay: 125ms; }
+.stagger-grid > *:nth-child(4) { animation-delay: 175ms; }
+.stagger-grid > *:nth-child(5) { animation-delay: 225ms; }
+.stagger-grid > *:nth-child(6) { animation-delay: 275ms; }
+
+/* Scroll-Based Reveal System */
+.reveal-base {
+  opacity: 0;
+  transition:
+    opacity 540ms var(--ease-standard),
+    transform 540ms var(--ease-standard);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up {
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal-fade-left {
+  transform: translate3d(-20px, 0, 0);
+}
+
+.reveal-fade-right {
+  transform: translate3d(20px, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.97);
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Floating Background Orbs */
+.floating-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-orbs .orb,
+.floating-orbs .orb-ring {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.floating-orbs .orb-1 {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(233, 221, 251, 0.92) 0%, rgba(233, 221, 251, 0) 70%);
+  filter: blur(28px);
+  animation: orbFloatA 19s ease-in-out infinite;
+}
+
+.floating-orbs .orb-2 {
+  width: 380px;
+  height: 380px;
+  top: 15%;
+  right: -110px;
+  background: radial-gradient(circle, rgba(217, 182, 217, 0.72) 0%, rgba(217, 182, 217, 0) 70%);
+  filter: blur(34px);
+  animation: orbFloatB 24s ease-in-out infinite;
+}
+
+.floating-orbs .orb-3 {
+  width: 240px;
+  height: 240px;
+  bottom: -60px;
+  left: 38%;
+  background: radial-gradient(circle, rgba(152, 114, 181, 0.28) 0%, rgba(152, 114, 181, 0) 72%);
+  filter: blur(30px);
+  animation: orbFloatC 27s ease-in-out infinite;
+}
+
+.floating-orbs .orb-ring {
+  width: 170px;
+  height: 170px;
+  top: 22%;
+  left: 46%;
+  border: 1.5px solid rgba(152, 114, 181, 0.22);
+  background: radial-gradient(circle, rgba(251, 247, 250, 0.35) 0%, transparent 70%);
+  animation: orbRingDrift 22s ease-in-out infinite;
+}
+
+.floating-orbs-subtle .orb-1 {
+  width: 260px;
+  height: 260px;
+  top: -60px;
+  right: 8%;
+  left: auto;
+}
+
+.floating-orbs-subtle .orb-2 {
+  width: 220px;
+  height: 220px;
+  bottom: -50px;
+  left: 5%;
+  top: auto;
+  right: auto;
+}
+
+/* Skeleton Loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-subtle) 0%,
+    var(--color-lavender-soft) 50%,
+    var(--surface-subtle) 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .floating-orbs .orb,
+  .floating-orbs .orb-ring {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
