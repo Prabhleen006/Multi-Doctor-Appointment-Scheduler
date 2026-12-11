@@ -4,6 +4,10 @@ A web-based Medical Appointment Scheduler that helps patients book doctor appoin
 
 The project is organized into three stages: **CE1 (original implementation), CE2 (enhanced implementation with backend integration), and FE (React frontend).**
 
+## Live Demo
+
+**Final Application (React Frontend):** [https://medical-appointment-react.onrender.com](https://medical-appointment-react.onrender.com)
+
 ## Project Structure
 
 ```text
